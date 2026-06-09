@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArleyCode — Soluciones digitales</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #2563eb;
+    --blue-light: #eff6ff;
+    --blue-mid: #bfdbfe;
+    --dark: #0f172a;
+    --mid: #475569;
+    --soft: #94a3b8;
+    --bg: #ffffff;
+    --bg2: #f8fafc;
+    --border: #e2e8f0;
+    --radius: 14px;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--dark);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.35rem;
+    color: var(--dark); text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--blue); }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav a { text-decoration: none; color: var(--mid); font-size: 0.9rem; font-weight: 500; transition: color .2s; }
+  nav a:hover { color: var(--blue); }
+  .nav-cta {
+    background: var(--blue); color: #fff !important;
+    padding: 0.45rem 1.1rem; border-radius: 8px;
+    font-weight: 600 !important; font-size: 0.85rem !important;
+    transition: opacity .2s !important;
+  }
+  .nav-cta:hover { opacity: 0.88; }
+
+  .hero {
+    padding: 7rem 5vw 5rem;
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--blue-light); color: var(--blue);
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em;
+    padding: 5px 12px; border-radius: 100px;
+    border: 1px solid var(--blue-mid);
+    margin-bottom: 1.25rem;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+    font-weight: 800; line-height: 1.1;
+    letter-spacing: -1.5px;
+    color: var(--dark);
+    margin-bottom: 1.25rem;
+  }
+  h1 em { font-style: normal; color: var(--blue); }
+  .hero p {
+    color: var(--mid); font-size: 1.05rem; line-height: 1.75;
+    max-width: 440px; margin-bottom: 2rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 0.75rem 1.5rem; border-radius: 10px;
+    font-weight: 600; font-size: 0.95rem; text-decoration: none;
+    transition: transform .15s, box-shadow .15s;
+    cursor: pointer;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary {
+    background: var(--blue); color: #fff;
+    box-shadow: 0 4px 14px rgba(37,99,235,0.35);
+  }
+  .btn-primary:hover { box-shadow: 0 6px 20px rgba(37,99,235,0.45); }
+  .btn-ghost {
+    background: transparent; color: var(--dark);
+    border: 1.5px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
+
+  .hero-visual {
+    position: relative;
+    background: var(--bg2);
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .code-window {
+    background: var(--dark);
+    border-radius: 12px;
+    width: 88%; padding: 1.25rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.78rem; line-height: 1.7;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .win-dots { display: flex; gap: 6px; margin-bottom: 1rem; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #febc2e; }
+  .dot-g { background: #28c840; }
+  .c-comment { color: #64748b; }
+  .c-key { color: #93c5fd; }
+  .c-str { color: #86efac; }
+  .c-fn { color: #fbbf24; }
+  .c-num { color: #f9a8d4; }
+  .code-line { display: block; white-space: pre; }
+
+  .stats {
+    background: var(--blue); color: #fff;
+    padding: 2.5rem 5vw;
+  }
+  .stats-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem; font-weight: 800;
+    letter-spacing: -1px;
+  }
+  .stat-label { font-size: 0.85rem; opacity: 0.8; margin-top: 2px; }
+
+  .section {
+    padding: 5rem 5vw;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .section-eyebrow {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+    color: var(--blue); text-transform: uppercase; margin-bottom: 0.75rem;
+  }
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 800; letter-spacing: -1px;
+    line-height: 1.2; margin-bottom: 1rem;
+  }
+  .section-sub { color: var(--mid); font-size: 1rem; max-width: 520px; margin-bottom: 3rem; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .service-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+    background: var(--bg);
+  }
+  .service-card:hover {
+    border-color: var(--blue);
+    box-shadow: 0 8px 30px rgba(37,99,235,0.1);
+    transform: translateY(-3px);
+  }
+  .service-icon {
+    width: 48px; height: 48px;
+    background: var(--blue-light);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+    font-size: 1.4rem;
+  }
+  .service-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .service-card p { color: var(--mid); font-size: 0.9rem; line-height: 1.65; }
+
+  .how-bg { background: var(--bg2); }
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: grid; grid-template-columns: 56px 1fr;
+    gap: 1.5rem; align-items: flex-start;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    width: 48px; height: 48px;
+    background: var(--blue); color: #fff;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .step h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .step p { color: var(--mid); font-size: 0.9rem; }
+
+  .cta-section {
+    background: var(--dark);
+    padding: 5rem 5vw;
+    text-align: center;
+  }
+  .cta-section h2 { color: #fff; }
+  .cta-section p { color: #94a3b8; margin: 1rem auto 2.5rem; max-width: 500px; }
+  .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-white {
+    background: #fff; color: var(--dark);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  }
+  .btn-white:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+  .btn-outline-white {
+    background: transparent; color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.3);
+  }
+  .btn-outline-white:hover { border-color: #fff; }
+
+  footer {
+    padding: 2rem 5vw;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    color: var(--soft); font-size: 0.85rem;
+  }
+  footer .logo { font-size: 1.1rem; }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 5vw 3rem; }
+    .hero-visual { display: none; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    nav ul { display: none; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Arley<span>Code</span></a>
+  <ul>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#proceso">Cómo funciona</a></li>
+    <li><a href="#contacto" class="nav-cta">Hablar con Arley</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="hero-badge">Disponible para nuevos proyectos</div>
+    <h1>Tu negocio<br>merece una<br><em>presencia digital</em><br>que vende.</h1>
+    <p>Construyo páginas web, tiendas online y apps a medida. Rápido, sin complicaciones y a un precio justo para emprendedores en Colombia.</p>
+    <div class="hero-btns">
+      <a href="#contacto" class="btn btn-primary">Cotizar mi proyecto →</a>
+      <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="code-window">
+      <div class="win-dots">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+      </div>
+      <span class="code-line"><span class="c-comment">// Tu negocio en línea 🚀</span></span>
+      <span class="code-line"> </span>
+      <span class="code-line"><span class="c-key">const</span> <span class="c-fn">negocio</span> = {</span>
+      <span class="code-line">  nombre: <span class="c-str">"Tu Marca"</span>,</span>
+      <span class="code-line">  clientes: <span class="c-num">+∞</span>,</span>
+      <span class="code-line">  ventas: <span class="c-str">"24/7"</span>,</span>
+      <span class="code-line">  diseño: <span class="c-str">"profesional"</span></span>
+      <span class="code-line">};</span>
+      <span class="code-line"> </span>
+      <span class="code-line"><span class="c-fn">ArleyCode</span>.<span class="c-key">construir</span>(negocio);</span>
+      <span class="code-line"><span class="c-comment">// ✅ Listo en días, no semanas</span></span>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stats-inner">
+    <div>
+      <div class="stat-num">3 días</div>
+      <div class="stat-label">Tiempo promedio de entrega</div>
+    </div>
+    <div>
+      <div class="stat-num">5 tipos</div>
+      <div class="stat-label">De soluciones digitales</div>
+    </div>
+    <div>
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Personalizado para ti</div>
+    </div>
+    <div>
+      <div class="stat-num">0</div>
+      <div class="stat-label">Tecnicismos innecesarios</div>
+    </div>
+  </div>
+</div>
+
+<div id="servicios">
+<div class="section">
+  <div class="section-eyebrow">Servicios</div>
+  <h2>Todo lo que tu negocio<br>necesita en digital</h2>
+  <p class="section-sub">Desde una página sencilla hasta una tienda completa. Cada proyecto se construye desde cero, pensado para tu negocio.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🌐</div>
+      <h3>Páginas web</h3>
+      <p>Presentación profesional de tu negocio. Diseño moderno, rápido y optimizado para que te encuentren en Google.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🛍️</div>
+      <h3>Tiendas online</h3>
+      <p>Vende tus productos las 24 horas. Con catálogo, carrito de compras y pagos integrados.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📱</div>
+      <h3>Apps móviles</h3>
+      <p>Aplicaciones para Android e iOS. Herramientas digitales que hacen crecer tu negocio desde el celular.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎯</div>
+      <h3>Landing pages</h3>
+      <p>Páginas diseñadas para convertir visitantes en clientes. Perfectas para campañas y lanzamientos.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📣</div>
+      <h3>Gestión de redes</h3>
+      <p>Contenido y estrategia para tus redes sociales. Mantén tu marca activa y conectada con tus clientes.</p>
+    </div>
+    <div class="service-card" style="border-style: dashed; background: var(--bg2);">
+      <div class="service-icon">💬</div>
+      <h3>¿Algo especial?</h3>
+      <p>Si necesitas algo que no está en la lista, cuéntame tu idea. Si se puede construir, lo construimos.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<div id="proceso" class="how-bg">
+<div class="section">
+  <div class="section-eyebrow">Cómo funciona</div>
+  <h2>De la idea al producto<br>en pocos días</h2>
+  <p class="section-sub">Un proceso simple, sin sorpresas. Tú te enfocas en tu negocio, yo me encargo del resto.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div>
+        <h3>Me cuentas tu idea</h3>
+        <p>Hablamos por WhatsApp o llamada. Me explicas qué necesitas y yo te doy una cotización clara ese mismo día.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div>
+        <h3>Diseño y aprobación</h3>
+        <p>Te muestro cómo quedará antes de construirlo. Hacemos los ajustes que necesites hasta que estés contento.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div>
+        <h3>Construcción rápida</h3>
+        <p>Construyo tu proyecto en el tiempo acordado. Te mantengo al tanto del avance en todo momento.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div>
+        <h3>Entrega y soporte</h3>
+        <p>Te entrego todo funcionando y te enseño a manejarlo. Además, tienes soporte por 30 días sin costo extra.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div id="contacto" class="cta-section">
+  <h2>¿Listo para vender en línea?</h2>
+  <p>Cuéntame tu idea hoy. La primera consulta es gratis y sin compromisos.</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/573007737549?text=Hola%20Arley,%20quiero%20cotizar%20un%20proyecto" class="btn btn-white" target="_blank">
+      💬 Escribir por WhatsApp
+    </a>
+    <a href="https://mail.google.com/mail/?view=cm&to=ArleyCodex@gmail.com&su=Quiero%20cotizar%20un%20proyecto&body=Hola%20Arley,%20me%20interesa%20tu%20servicio..." class="btn btn-outline-white" target="_blank">
+      ✉️ Enviar un correo
+    </a>
+  </div>
+</div>
+
+<footer>
+  <a href="#" class="logo">Arley<span style="color:var(--blue)">Code</span></a>
+  <span>© 2026 ArleyCode · Medellín, Colombia</span>
+</footer>
+
+</body>
+</html>
