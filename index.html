@@ -238,6 +238,48 @@
   }
   footer .logo { font-size: 1.1rem; }
 
+  /* PRICING */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .pricing-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    background: var(--bg);
+    position: relative;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .pricing-featured {
+    border-color: var(--blue);
+    box-shadow: 0 8px 30px rgba(37,99,235,0.12);
+  }
+  .pricing-badge {
+    display: inline-block;
+    background: var(--blue); color: #fff;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em;
+    padding: 3px 10px; border-radius: 100px;
+    margin-bottom: 0.25rem;
+    width: fit-content;
+  }
+  .pricing-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem; font-weight: 800;
+  }
+  .pricing-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem; font-weight: 800;
+    color: var(--blue); letter-spacing: -0.5px;
+  }
+  .pricing-price span { font-size: 1rem; color: var(--mid); font-weight: 500; }
+  .pricing-desc { color: var(--mid); font-size: 0.88rem; }
+  .pricing-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+  .pricing-list li { font-size: 0.88rem; color: var(--dark); }
+  .pricing-card .btn { text-align: center; justify-content: center; margin-top: 0.5rem; }
+
   @media (max-width: 768px) {
     .hero { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 5vw 3rem; }
     .hero-visual { display: none; }
@@ -253,6 +295,7 @@
   <a href="#" class="logo">Arley<span>Code</span></a>
   <ul>
     <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#precios">Precios</a></li>
     <li><a href="#proceso">Cómo funciona</a></li>
     <li><a href="#contacto" class="nav-cta">Hablar con Arley</a></li>
   </ul>
@@ -385,6 +428,58 @@
         <p>Te entrego todo funcionando y te enseño a manejarlo. Además, tienes soporte por 30 días sin costo extra.</p>
       </div>
     </div>
+  </div>
+</div>
+</div>
+
+<!-- PRECIOS -->
+<div id="precios">
+<div class="section">
+  <div class="section-eyebrow">Precios</div>
+  <h2>Planes claros,<br>sin sorpresas</h2>
+  <p class="section-sub">Elige el paquete que se ajusta a tu negocio. Si tienes dudas, escríbeme y lo definimos juntos.</p>
+  <div class="pricing-grid">
+
+    <div class="pricing-card">
+      <div class="pricing-name">Básico</div>
+      <div class="pricing-price">$300.000 <span>– $500.000</span></div>
+      <div class="pricing-desc">Ideal para emprendedores que necesitan presencia online rápida.</div>
+      <ul class="pricing-list">
+        <li>✅ Landing page de 1 página</li>
+        <li>✅ Diseño moderno y responsive</li>
+        <li>✅ Botón de WhatsApp y contacto</li>
+        <li>✅ Entrega en 2–3 días</li>
+      </ul>
+      <a href="https://wa.me/573007737549?text=Hola%20Arley,%20me%20interesa%20el%20paquete%20B%C3%A1sico" class="btn btn-ghost" target="_blank">Cotizar este plan</a>
+    </div>
+
+    <div class="pricing-card pricing-featured">
+      <div class="pricing-badge">Más popular</div>
+      <div class="pricing-name">Estándar</div>
+      <div class="pricing-price">$800.000 <span>– $1.200.000</span></div>
+      <div class="pricing-desc">Para negocios que quieren una página completa y profesional.</div>
+      <ul class="pricing-list">
+        <li>✅ Página completa de 4–5 secciones</li>
+        <li>✅ Formulario de contacto</li>
+        <li>✅ Optimizada para Google</li>
+        <li>✅ 30 días de soporte gratis</li>
+      </ul>
+      <a href="https://wa.me/573007737549?text=Hola%20Arley,%20me%20interesa%20el%20paquete%20Est%C3%A1ndar" class="btn btn-primary" target="_blank">Cotizar este plan</a>
+    </div>
+
+    <div class="pricing-card">
+      <div class="pricing-name">Premium</div>
+      <div class="pricing-price">$2.000.000 <span>– $3.500.000</span></div>
+      <div class="pricing-desc">Tiendas online, apps y soluciones digitales a medida.</div>
+      <ul class="pricing-list">
+        <li>✅ Tienda online o app móvil</li>
+        <li>✅ Diseño 100% personalizado</li>
+        <li>✅ Pagos integrados</li>
+        <li>✅ 30 días de soporte gratis</li>
+      </ul>
+      <a href="https://wa.me/573007737549?text=Hola%20Arley,%20me%20interesa%20el%20paquete%20Premium" class="btn btn-ghost" target="_blank">Cotizar este plan</a>
+    </div>
+
   </div>
 </div>
 </div>
